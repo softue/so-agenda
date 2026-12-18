@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="792" viewBox="0 0 400 792">
+<rect width="400" height="792" rx="40" fill="#102e2a"/>
+<rect x="8" y="8" width="384" height="776" rx="33" fill="#f3f8f5"/>
+<circle cx="200" cy="23" r="6" fill="#102e2a"/>
+<g transform="translate(34 61) scale(.9)"><path fill="#006451" d="M32,2 L58,12 V29 Q58,49 32,62 Q6,49 6,29 V12 Z"/><path fill="#AAFFCF" d="M15,31 L20,26 L28,34 L44,18 L49,23 L28,44 Z"/></g>
+<g font-family="Arial, sans-serif" fill="#102e2a"><text x="34" y="151" font-size="14" fill="#006451">SÓ AGENDA</text>
+<text x="34" y="194" font-size="30" fill="#102e2a">Bloqueio ativo</text>
+<text x="34" y="231" font-size="17" fill="#102e2a">O app recusa ligações de números</text>
+<text x="34" y="254" font-size="17" fill="#102e2a">fora da agenda. Seus contatos podem</text>
+<text x="34" y="277" font-size="17" fill="#102e2a">ligar normalmente.</text>
+<rect x="34" y="325" width="332" height="60" rx="16" fill="#006451"/><text x="200" y="361" text-anchor="middle" fill="white" font-size="17">Pausar bloqueio</text><text x="34" y="441" font-size="19" fill="#006451">Antes de ativar</text>
+<text x="34" y="473" font-size="16" fill="#102e2a">Salve os números importantes, como os</text>
+<text x="34" y="496" font-size="16" fill="#102e2a">da escola ou do consultório. Ligações</text>
+<text x="34" y="519" font-size="16" fill="#102e2a">de entregadores também podem ser</text>
+<text x="34" y="542" font-size="16" fill="#102e2a">recusadas.</text>
+<text x="34" y="581" font-size="16" fill="#102e2a">O Android confere a agenda sem</text>
+<text x="34" y="604" font-size="16" fill="#102e2a">compartilhá-la com o app. O filtro só</text>
+<text x="34" y="627" font-size="16" fill="#102e2a">recebe ligações telefônicas</text>
+<text x="34" y="650" font-size="16" fill="#102e2a">encaminhadas pelo sistema. Números</text>
+<text x="34" y="673" font-size="16" fill="#102e2a">ocultos e chamadas do WhatsApp ficam de</text>
+<text x="34" y="696" font-size="16" fill="#102e2a">fora.</text>
+</g><rect x="142" y="765" width="116" height="5" rx="2" fill="#102e2a"/></svg>

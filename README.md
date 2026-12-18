@@ -1,8 +1,17 @@
-# Só Agenda
+<p align="center"><img src="docs/logo.svg" width="84" alt="Escudo do Só Agenda"></p>
+<h1 align="center">Só Agenda</h1>
 
-Recusa ligações telefônicas de números fora da agenda. Não filtra WhatsApp, chamadas ocultas ou outras que o sistema não encaminha.
+**Receba ligações dos seus contatos e recuse automaticamente as de números fora da agenda.** O Só Agenda funciona offline no Android 10 ou superior. O próprio Android verifica os contatos, sem compartilhar sua agenda com o aplicativo.
 
-[Baixar o APK mais recente](https://github.com/softue/so-agenda/releases/latest/download/SoAgenda.apk) · [Versões e SHA-256](https://github.com/softue/so-agenda/releases)
+[**Baixar o APK**](https://github.com/softue/so-agenda/releases/latest/download/SoAgenda.apk) · [Histórico de versões e SHA-256](https://github.com/softue/so-agenda/releases)
+
+<p align="center">
+  <img src="docs/app.svg" width="30%" alt="Simulação da tela com bloqueio ativo e botão Pausar bloqueio">
+  <img src="docs/bloqueios.png" width="47%" alt="Ilustração de uma ligação de contato que toca e outra de fora da agenda que é recusada">
+</p>
+<p align="center"><em>Simulação da tela do app e exemplo de triagem de chamadas.</em></p>
+
+**Vai receber uma entrega ou aguarda uma ligação importante?** Toque em **Pausar bloqueio** e reative o filtro quando quiser. Números ocultos, chamadas do WhatsApp e ligações que o sistema não encaminha ficam fora da triagem.
 
 ## Instalação
 
