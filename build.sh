@@ -4,6 +4,7 @@ sdk="${ANDROID_HOME:?}"
 export PATH="$sdk/build-tools/35.0.0:$PATH"
 platform="$sdk/platforms/android-35/android.jar"
 out=$(mktemp -d)
+trap 'rm -rf "$out"' EXIT
 mkdir "$out/classes"
 aapt2 compile --dir res -o "$out/resources.zip"
 aapt2 link -I "$platform" --manifest AndroidManifest.xml -o "$out/app.apk" "$out/resources.zip"

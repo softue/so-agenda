@@ -1,0 +1,54 @@
+name: Android
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: make deps test build verify
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build
+    runs-on: ubuntu-latest
+    environment: release
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - run: make deps
+      - name: Conferir versão e assinar
+        env:
+          KEY_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STOREPASS: ${{ secrets.ANDROID_STORE_PASSWORD }}
+        run: |
+          version=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml)
+          test "$GITHUB_REF_NAME" = "v$version"
+          export KEYSTORE="$RUNNER_TEMP/release.p12"
+          trap 'rm -f "$KEYSTORE"' EXIT
+          umask 077
+          printf '%s' "${KEY_B64:?}" | base64 --decode > "$KEYSTORE"
+          unset KEY_B64
+          make release verify
+          sha256sum SoAgenda.apk > SoAgenda.apk.sha256
+      - name: Publicar APK e checksum
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "$GITHUB_REF_NAME" SoAgenda.apk SoAgenda.apk.sha256 --verify-tag --generate-notes --title "Só Agenda $GITHUB_REF_NAME"
