@@ -2,7 +2,7 @@
 
 Recusa ligações telefônicas de números fora da agenda. Não filtra WhatsApp, chamadas ocultas ou outras que o sistema não encaminha.
 
-[Baixar o APK mais recente](https://github.com/softue/SoAgenda/releases/latest/download/SoAgenda.apk) · [Versões e SHA-256](https://github.com/softue/SoAgenda/releases)
+[Baixar o APK mais recente](https://github.com/softue/so-agenda/releases/latest/download/SoAgenda.apk) · [Versões e SHA-256](https://github.com/softue/so-agenda/releases)
 
 ## Instalação
 
