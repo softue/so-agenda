@@ -3,7 +3,7 @@
 
 **Receba ligações dos seus contatos e recuse automaticamente as de números fora da agenda.** O Só Agenda funciona offline no Android 10 ou superior. O próprio Android verifica os contatos, sem compartilhar sua agenda com o aplicativo.
 
-[**Baixar o APK**](https://github.com/softue/so-agenda/releases/latest/download/SoAgenda.apk) · [Histórico de versões e SHA-256](https://github.com/softue/so-agenda/releases)
+[**Página do app e guia de instalação**](https://softue.github.io/so-agenda/) · [**Baixar o APK**](https://github.com/softue/so-agenda/releases/latest/download/SoAgenda.apk) · [Histórico de versões e SHA-256](https://github.com/softue/so-agenda/releases)
 
 <p align="center">
   <img src="docs/app.svg" width="40%" alt="Simulação da tela com bloqueio ativo e botão Pausar bloqueio">
@@ -15,7 +15,14 @@
 
 ## Instalação
 
-Para Android 10 ou superior com triagem de chamadas disponível. Instale o APK, toque em Ativar bloqueio, selecione Só Agenda e confirme. Isso substitui o identificador de spam anterior. Para restaurá-lo, use Configurações > Apps > Apps padrão > Identificação de chamadas e spam. Pausar mantém Só Agenda selecionado.
+Requer Android 10 ou superior com triagem de chamadas disponível.
+
+1. [Baixe SoAgenda.apk](https://github.com/softue/so-agenda/releases/latest/download/SoAgenda.apk) pelo navegador do celular e abra o arquivo em **Downloads**.
+2. Se o Android bloquear a instalação, toque em **Configurações → Permitir desta fonte** apenas para o app que abriu o arquivo (como Chrome ou Meus Arquivos). Se necessário, procure **Instalar apps desconhecidos** nas configurações do aparelho e escolha esse app.
+3. Volte, abra o APK novamente se necessário e toque em **Instalar**. Depois desative **Permitir desta fonte** no mesmo menu. Mantenha o Play Protect ativo. Se houver alerta de risco, pare e confira a [origem e o SHA-256](https://github.com/softue/so-agenda/releases/latest).
+4. Abra **Só Agenda → Ativar bloqueio** e selecione **Só Agenda** como app de identificação de chamadas e spam. Confirme.
+
+Os nomes dos menus variam conforme o fabricante. A escolha substitui o identificador de spam anterior. Para restaurá-lo, use **Configurações → Apps → Apps padrão → Identificação de chamadas e spam**. Pausar mantém Só Agenda selecionado.
 
 Sem permissão de leitura de contatos, o Android envia ao CallScreeningService somente números fora da agenda. Não adicione READ_CONTACTS, pois o serviço rejeita todas as chamadas recebidas encaminhadas à triagem quando ativo. O sistema pode excluir chamadas restritas ou de emergência. Nenhum dado é enviado à internet.
 
