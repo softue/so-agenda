@@ -6,10 +6,10 @@
 [**Baixar o APK**](https://github.com/softue/so-agenda/releases/latest/download/SoAgenda.apk) · [Histórico de versões e SHA-256](https://github.com/softue/so-agenda/releases)
 
 <p align="center">
-  <img src="docs/app.svg" width="30%" alt="Simulação da tela com bloqueio ativo e botão Pausar bloqueio">
-  <img src="docs/bloqueios.png" width="47%" alt="Ilustração de uma ligação de contato que toca e outra de fora da agenda que é recusada">
+  <img src="docs/app.svg" width="40%" alt="Simulação da tela com bloqueio ativo e botão Pausar bloqueio">
+  <img src="docs/recentes.png" width="38.7%" alt="Histórico simulado com ligações recebidas de Amor, Mãe e Pai e quatro bloqueios de números não cadastrados">
 </p>
-<p align="center"><em>Simulação da tela do app e exemplo de triagem de chamadas.</em></p>
+<p align="center"><em>Simulações do Só Agenda (à esquerda) e do histórico do app Telefone (à direita). O círculo cortado indica uma chamada bloqueada. Os dados são fictícios.</em></p>
 
 **Vai receber uma entrega ou aguarda uma ligação importante?** Toque em **Pausar bloqueio** e reative o filtro quando quiser. Números ocultos, chamadas do WhatsApp e ligações que o sistema não encaminha ficam fora da triagem.
 
