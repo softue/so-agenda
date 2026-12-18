@@ -3,44 +3,64 @@ on:
   pull_request:
   push:
     branches: [main]
-    tags: ['v*']
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
   build:
+    outputs:
+      version: ${{ steps.plan.outputs.version }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
       - run: make deps test build verify
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci --prefix ci --ignore-scripts && node ci/version.mjs --test
+      - id: plan
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          version=$(node ci/version.mjs)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
   release:
-    if: startsWith(github.ref, 'refs/tags/v')
+    if: needs.build.outputs.version != '' && github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
     needs: build
     runs-on: ubuntu-latest
+    concurrency: android-release
     environment: release
     permissions:
       contents: write
+    env:
+      VERSION: ${{ needs.build.outputs.version }}
     steps:
       - uses: actions/checkout@v4
         with:
-          persist-credentials: false
+          fetch-depth: 0
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
           java-version: '21'
-      - run: make deps
-      - name: Conferir versão e assinar
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm ci --prefix ci --ignore-scripts
+          test "$(node ci/version.mjs)" = "$VERSION"
+          node ci/version.mjs --prepare "$VERSION"
+          make deps
+      - name: Assinar APK
         env:
           KEY_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           STOREPASS: ${{ secrets.ANDROID_STORE_PASSWORD }}
         run: |
-          version=$(sed -n 's/.*android:versionName="\([^"]*\)".*/\1/p' AndroidManifest.xml)
-          test "$GITHUB_REF_NAME" = "v$version"
           export KEYSTORE="$RUNNER_TEMP/release.p12"
           trap 'rm -f "$KEYSTORE"' EXIT
           umask 077
@@ -51,4 +71,13 @@ jobs:
       - name: Publicar APK e checksum
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release create "$GITHUB_REF_NAME" SoAgenda.apk SoAgenda.apk.sha256 --verify-tag --generate-notes --title "Só Agenda $GITHUB_REF_NAME"
+        run: |
+          previous=$(git describe --tags --abbrev=0 --match 'v[0-9]*')
+          git log --no-merges --format='- %s (%h)' "$previous..HEAD" > "$RUNNER_TEMP/notes.md"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add AndroidManifest.xml
+          git commit -m "chore(release): v$VERSION"
+          git tag "v$VERSION"
+          git push --atomic origin HEAD:main "refs/tags/v$VERSION"
+          gh release create "v$VERSION" SoAgenda.apk SoAgenda.apk.sha256 --verify-tag --notes-file "$RUNNER_TEMP/notes.md" --title "Só Agenda v$VERSION"

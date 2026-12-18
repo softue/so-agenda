@@ -55,12 +55,23 @@ Após a inicialização, em outro terminal com o mesmo ANDROID_HOME, execute `ma
 
 ## Releases e integração contínua
 
-O GitHub Actions executa os testes e compila em pull requests e na main. Uma tag v* também inicia a publicação com assinatura e checksum SHA-256. O job exige que a tag corresponda ao versionName e falha se faltarem as credenciais. Nenhuma chave de produção fica no Git.
+O GitHub Actions testa e compila cada pull request e push na `main`. Após o push, o analisador do Semantic Release examina os commits desde a última tag. Use Conventional Commits também no título de um squash merge.
+
+| Exemplo | Próxima versão a partir da v1.0 |
+| --- | --- |
+| `fix: corrige a pausa` | 1.0.1 |
+| `feat: adiciona exceções` | 1.1.0 |
+| `feat!: muda a regra de triagem` ou rodapé `BREAKING CHANGE:` | 2.0.0 |
+| `docs: melhora exemplos` | Sem publicação |
+
+Prevalece a maior mudança. O job de publicação incrementa versionCode, grava versionName, testa e assina o APK antes de enviar o manifesto e a tag juntos. Depois publica o APK, o SHA-256 e a lista de commits. O token do Actions precisa poder gravar na main e criar tags. Se faltarem segredos, a assinatura falha antes do envio. Após configurar, rode Android em Actions → Run workflow na main. Se a tag já tiver sido enviada mas o upload falhar, recupere a publicação a partir da tag com a mesma chave.
+
+Para testar o cálculo, use Node 24 e execute `npm ci --prefix ci --ignore-scripts`, `node ci/version.mjs --test` e `node ci/version.mjs` na raiz. Uma saída vazia indica que não há versão a publicar.
 
 A versão 1.0 foi assinada com uma chave temporária. Para a próxima versão, crie uma chave permanente e mantenha backup seguro. Ao trocar de assinatura, desinstale a versão antiga antes de instalar a nova. Isso remove as preferências locais.
 
 1. Crie uma chave fora do projeto com `keytool -genkeypair -keystore ~/soagenda.p12 -storetype PKCS12 -alias soagenda -keyalg RSA -keysize 3072 -validity 10000`. Use a mesma senha para chave e arquivo.
-2. Em Settings → Environments, crie o ambiente release. Restrinja a tags v* e configure revisão antes da publicação. Proteja a criação dessas tags com regras do repositório.
+2. Em Settings → Environments, crie o ambiente release. Restrinja à branch main e configure revisão antes da publicação. Proteja a criação dessas tags com regras do repositório.
 3. Com GitHub CLI autenticado, na pasta do clone, execute os comandos abaixo. Informe a senha no prompt do segundo comando.
 
 ```bash
@@ -68,5 +79,5 @@ base64 -w0 ~/soagenda.p12 | gh secret set ANDROID_KEYSTORE_BASE64 --env release
 gh secret set ANDROID_STORE_PASSWORD --env release
 ```
 
-4. Incremente versionCode e versionName no manifesto, revise e envie para main. Para versionName 1.1, use `git tag v1.1 && git push origin v1.1`. Confira o resultado em Actions e Releases. O link de download aponta para a última release estável.
+4. Envie a mudança à main por merge e acompanhe Actions e Releases. O link de download aponta para a última release estável.
 5. Para reproduzir a assinatura localmente, exporte KEYSTORE com o caminho absoluto do arquivo, use `read -rs STOREPASS && export STOREPASS`, depois `make release verify` e `unset STOREPASS`. Cada compilação substitui SoAgenda.apk na raiz.

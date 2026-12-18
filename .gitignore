@@ -5,3 +5,4 @@
 *.keystore
 .build/
 local.properties
+ci/node_modules/
