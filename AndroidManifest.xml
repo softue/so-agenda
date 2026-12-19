@@ -1,5 +1,5 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android" package="br.app.soagenda" android:versionCode="1" android:versionName="1.0">
- <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="35"/>
+ <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36"/>
  <application android:label="Só Agenda" android:icon="@drawable/escudo" android:theme="@android:style/Theme.Material.Light.NoActionBar" android:allowBackup="false">
   <activity android:name=".Inicio" android:exported="true">
    <intent-filter>

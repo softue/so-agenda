@@ -31,9 +31,17 @@ public class Inicio extends Activity {
         boolean selected = available && roles.isRoleHeld(ROLE);
         SharedPreferences prefs = getSharedPreferences("config", MODE_PRIVATE);
         boolean active = selected && prefs.getBoolean("ativo", true);
-        int green = 0xff006451, ink = 0xff102e2a;
+        boolean dark = (getResources().getConfiguration().uiMode &
+            android.content.res.Configuration.UI_MODE_NIGHT_MASK)
+            == android.content.res.Configuration.UI_MODE_NIGHT_YES;
+        int green = dark ? 0xff91efc7 : 0xff006451;
+        int ink = dark ? 0xffe4f5ed : 0xff102e2a;
+        int paper = dark ? 0xff0e201d : 0xfff3f8f5;
+        getWindow().getDecorView().setSystemUiVisibility(dark ? 0 :
+            android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR |
+            android.view.View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
         ScrollView scroll = new ScrollView(this);
-        scroll.setBackgroundColor(0xfff3f8f5);
+        scroll.setBackgroundColor(paper);
         scroll.setOnApplyWindowInsetsListener((v,i) -> {
             v.setPadding(i.getSystemWindowInsetLeft(), i.getSystemWindowInsetTop(),
                          i.getSystemWindowInsetRight(), i.getSystemWindowInsetBottom());
@@ -58,13 +66,15 @@ public class Inicio extends Activity {
             action.setText(active ? "Pausar bloqueio" : "Ativar bloqueio");
             action.setAllCaps(false);
             action.setTextSize(17);
-            action.setTextColor(0xffffffff);
+            action.setTextColor(paper);
             GradientDrawable bg = new GradientDrawable();
             bg.setColor(green);
             bg.setCornerRadius(dp(16));
             action.setBackground(bg);
             LinearLayout.LayoutParams lp = new LinearLayout.LayoutParams(-1,dp(60));
             lp.topMargin = dp(28);
+            lp.height = LinearLayout.LayoutParams.WRAP_CONTENT;
+            action.setMinHeight(dp(60));
             panel.addView(action,lp);
             action.setOnClickListener(v -> {
                 prefs.edit().putBoolean("ativo", !active).apply();
@@ -72,9 +82,25 @@ public class Inicio extends Activity {
                 else render();
             });
         }
-        label("Antes de ativar",19,green,34);
+        label(active ? "Vai receber uma entrega?" : "Antes de ativar",19,green,34);
         label("Salve os números importantes, como os da escola ou do consultório. Ligações de entregadores também podem ser recusadas.",16,ink,8);
         label("O Android confere a agenda sem compartilhá-la com o app. O filtro só recebe ligações telefônicas encaminhadas pelo sistema. Números ocultos e chamadas do WhatsApp ficam de fora.",16,ink,16);
+        Button privacy = new Button(this);
+        privacy.setText("Política de privacidade");
+        privacy.setAllCaps(false);
+        privacy.setTextColor(green);
+        privacy.setBackgroundColor(paper);
+        privacy.setOnClickListener(v -> {
+            try (java.util.Scanner input = new java.util.Scanner(
+                    getResources().openRawResource(R.raw.privacidade), "UTF-8")) {
+                new android.app.AlertDialog.Builder(this, dark ?
+                    android.app.AlertDialog.THEME_DEVICE_DEFAULT_DARK :
+                    android.app.AlertDialog.THEME_DEVICE_DEFAULT_LIGHT)
+                    .setMessage(input.useDelimiter("\\A").next())
+                    .setPositiveButton("Fechar", null).show();
+            }
+        });
+        panel.addView(privacy);
         setContentView(scroll);
     }
 }
