@@ -1,0 +1,9 @@
+Política de privacidad de Solo Contactos
+
+Android comprueba los contactos y puede enviar datos de la llamada, incluido el número, para el filtrado local. La aplicación usa la dirección de la llamada y tu preferencia de bloqueo. No lee tus contactos ni guarda nombres, números o fechas.
+
+Solo se guardan en el dispositivo la preferencia de bloqueo y el total de solicitudes de rechazo enviadas a Android desde la versión 1.2.0. No se cuentan llamadas anteriores. Borra los datos o desinstala la aplicación para eliminarlos. La aplicación Teléfono puede conservar su propio historial.
+
+La aplicación funciona sin conexión, cuentas, rastreo ni anuncios. No transmite, vende ni comparte datos. Para dejar de filtrar llamadas, cambia la aplicación de identificación de llamadas y spam en los ajustes de Android.
+
+GitHub aloja el sitio y las descargas según su propia política de privacidad. Contacto público en github.com/softue/so-agenda/issues. No publiques datos personales.

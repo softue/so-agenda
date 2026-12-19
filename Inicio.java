@@ -9,8 +9,23 @@ import android.widget.*;
 public class Inicio extends Activity {
     private static final String ROLE = RoleManager.ROLE_CALL_SCREENING;
     private LinearLayout panel;
+    private TextView total;
+    private final SharedPreferences.OnSharedPreferenceChangeListener listener = (prefs, key) -> {
+        if ("total".equals(key)) showTotal(prefs);
+    };
+
+    private void showTotal(SharedPreferences prefs) {
+        java.util.Locale locale = getResources().getConfiguration().getLocales().get(0);
+        String count = java.text.NumberFormat.getIntegerInstance(locale).format(prefs.getLong("total", 0));
+        total.setText(getString(R.string.total) + " · " + count);
+    }
+
+    @Override protected void onPause() {
+        getSharedPreferences("config", MODE_PRIVATE).unregisterOnSharedPreferenceChangeListener(listener);
+        super.onPause();
+    }
     private int dp(int n) { return Math.round(n * getResources().getDisplayMetrics().density); }
-    private void label(String value, int size, int color, int gap) {
+    private TextView label(String value, int size, int color, int gap) {
         TextView t = new TextView(this);
         t.setText(value);
         t.setTextColor(color);
@@ -18,6 +33,7 @@ public class Inicio extends Activity {
         t.setLineSpacing(dp(3),1);
         t.setPadding(0,dp(gap),0,0);
         panel.addView(t);
+        return t;
     }
 
     @Override protected void onResume() {
@@ -54,16 +70,17 @@ public class Inicio extends Activity {
         ImageView icon = new ImageView(this);
         icon.setImageDrawable(getApplicationInfo().loadIcon(getPackageManager()));
         panel.addView(icon,dp(58),dp(58));
-        label("SÓ AGENDA",14,green,18);
-        label(!available ? "Triagem indisponível" : active ? "Bloqueio ativo" :
-            selected ? "Bloqueio pausado" : "Bloqueio desativado",30,ink,8);
-        label(active ? "O app recusa ligações de números fora da agenda. Seus contatos podem ligar normalmente." :
-            !available ? "Este aparelho não oferece a função de triagem de chamadas." :
-            selected ? "Enquanto estiver pausado, o app permite todas as ligações." :
-            "Para recusar ligações de números fora da agenda, escolha Só Agenda como app de identificação de chamadas e spam na próxima tela.",17,ink,14);
+        label(getString(R.string.app_name),14,green,18);
+        label(getString(!available ? R.string.unavailable : active ? R.string.active :
+            selected ? R.string.paused : R.string.inactive),30,ink,8);
+        total = label("",17,green,10);
+        prefs.registerOnSharedPreferenceChangeListener(listener);
+        showTotal(prefs);
+        label(getString(!available ? R.string.no_support : active ? R.string.on_info :
+            selected ? R.string.paused_info : R.string.off_info),17,ink,14);
         if (available) {
             Button action = new Button(this);
-            action.setText(active ? "Pausar bloqueio" : "Ativar bloqueio");
+            action.setText(active ? R.string.pause : R.string.enable);
             action.setAllCaps(false);
             action.setTextSize(17);
             action.setTextColor(paper);
@@ -82,25 +99,32 @@ public class Inicio extends Activity {
                 else render();
             });
         }
-        label(active ? "Vai receber uma entrega?" : "Antes de ativar",19,green,34);
-        label("Salve os números importantes, como os da escola ou do consultório. Ligações de entregadores também podem ser recusadas.",16,ink,8);
-        label("O Android confere a agenda sem compartilhá-la com o app. O filtro só recebe ligações telefônicas encaminhadas pelo sistema. Números ocultos e chamadas do WhatsApp ficam de fora.",16,ink,16);
+        label(getString(active ? R.string.delivery : R.string.before),19,green,34);
+        label(getString(R.string.important),16,ink,8);
+        label(getString(R.string.limits),16,ink,16);
+        document(getString(R.string.privacy), R.raw.privacidade, green, paper, dark);
+        document(getString(R.string.terms), R.raw.terms, green, paper, dark);
+        document("GNU GPLv3", R.raw.gpl, green, paper, dark);
+        label(getString(R.string.source) + " · github.com/softue/so-agenda",14,ink,8);
+        setContentView(scroll);
+    }
+
+    private void document(String title, int resource, int green, int paper, boolean dark) {
         Button privacy = new Button(this);
-        privacy.setText("Política de privacidade");
+        privacy.setText(title);
         privacy.setAllCaps(false);
         privacy.setTextColor(green);
         privacy.setBackgroundColor(paper);
         privacy.setOnClickListener(v -> {
             try (java.util.Scanner input = new java.util.Scanner(
-                    getResources().openRawResource(R.raw.privacidade), "UTF-8")) {
+                    getResources().openRawResource(resource), "UTF-8")) {
                 new android.app.AlertDialog.Builder(this, dark ?
                     android.app.AlertDialog.THEME_DEVICE_DEFAULT_DARK :
                     android.app.AlertDialog.THEME_DEVICE_DEFAULT_LIGHT)
                     .setMessage(input.useDelimiter("\\A").next())
-                    .setPositiveButton("Fechar", null).show();
+                    .setPositiveButton(R.string.close, null).show();
             }
         });
         panel.addView(privacy);
-        setContentView(scroll);
     }
 }

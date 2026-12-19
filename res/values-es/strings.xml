@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Solo Contactos</string>
+    <string name="unavailable">Filtro no disponible</string>
+    <string name="active">Bloqueo activo</string>
+    <string name="paused">Bloqueo en pausa</string>
+    <string name="inactive">Bloqueo desactivado</string>
+    <string name="total">Total de bloqueos</string>
+    <string name="on_info">La aplicación rechaza las llamadas de números que no están en tus contactos.</string>
+    <string name="off_info">En la siguiente pantalla, elige Solo Contactos como aplicación de identificación de llamadas y spam para bloquear números que no estén en tus contactos.</string>
+    <string name="paused_info">Mientras el bloqueo esté en pausa, la aplicación permitirá todas las llamadas.</string>
+    <string name="no_support">Este dispositivo no admite el filtrado de llamadas.</string>
+    <string name="pause">Pausar bloqueo</string>
+    <string name="enable">Activar bloqueo</string>
+    <string name="delivery">¿Esperas una entrega?</string>
+    <string name="before">Antes de activar</string>
+    <string name="important">Guarda los números importantes, como los de la escuela o el centro médico. Pausa el bloqueo si esperas una llamada de un número nuevo.</string>
+    <string name="limits">Android comprueba tus contactos sin compartirlos con la aplicación. Solo se filtran las llamadas que envía el sistema. Se excluyen los números ocultos y las llamadas de WhatsApp.</string>
+    <string name="privacy">Política de privacidad</string>
+    <string name="terms">Condiciones de uso</string>
+    <string name="close">Cerrar</string>
+    <string name="source">Código fuente</string>
+</resources>

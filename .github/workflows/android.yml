@@ -67,14 +67,9 @@ jobs:
           printf '%s' "${KEY_B64:?}" | base64 --decode > "$KEYSTORE"
           unset KEY_B64
           make release verify
-          if [ "$VERSION" = 1.1.1 ]; then
-            keytool -exportcert -keystore "$KEYSTORE" -storepass:env STOREPASS -alias soagenda > "$RUNNER_TEMP/public.der"
-            cert="$RUNNER_TEMP/public.der"
-            test "$(sha256sum "$cert" | cut -d' ' -f1)" != 3f62619722fde935eecae850e0f62410016a0f9b21590deebac7c0d0a3d599da
-            subject=$(openssl x509 -inform der -in "$cert" -noout -subject -nameopt 'RFC2253,-esc_msb')
-            [[ "$subject" =~ ^subject=CN=[^,]+$ ]]
-            openssl x509 -inform der -in "$cert" -noout -checkend 3122064000
-          fi
+          # Preserva a compatibilidade com a assinatura da versão 1.1.1.
+          keytool -exportcert -keystore "$KEYSTORE" -storepass:env STOREPASS -alias soagenda > "$RUNNER_TEMP/public.der"
+          echo "8f3be441f5d11dc967b0e165b0c08c5b817f508a30ceeac0144cc8f39aa92aae  $RUNNER_TEMP/public.der" | sha256sum -c -
           sha256sum SoAgenda.apk > SoAgenda.apk.sha256
           sha256sum SoAgenda.aab > SoAgenda.aab.sha256
       - name: Publicar APK e checksum
@@ -83,9 +78,7 @@ jobs:
         run: |
           previous=$(git describe --tags --abbrev=0 --match 'v[0-9]*')
           git log --no-merges --format='- %s (%h)' "$previous..HEAD" > "$RUNNER_TEMP/notes.md"
-          if [ "$VERSION" = 1.1.1 ]; then
-            echo 'A assinatura mudou. Desinstale a versão 1.0 ou 1.1.0 antes de instalar o novo APK e reative a triagem. O AAB é para a loja.' >> "$RUNNER_TEMP/notes.md"
-          fi
+          printf '\nGNU GPLv3 · [Código-fonte / Source / Código fuente](https://github.com/softue/so-agenda/archive/refs/tags/v%s.zip)\n' "$VERSION" >> "$RUNNER_TEMP/notes.md"
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add AndroidManifest.xml

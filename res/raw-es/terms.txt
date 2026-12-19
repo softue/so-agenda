@@ -1,0 +1,7 @@
+Condiciones de uso de Solo Contactos
+
+El filtro puede rechazar llamadas legítimas y urgentes de números que no estén en tus contactos. Guarda los números importantes o pausa el bloqueo cuando sea necesario. El filtrado depende del dispositivo y de Android. El total indica solicitudes de rechazo sin confirmación del operador.
+
+Software libre bajo GNU GPL versión 3 (GPL-3.0-only). Se ofrece sin garantía de continuidad, compatibilidad ni bloqueo de todas las llamadas, dentro de los límites legales. Se respetan los derechos irrenunciables.
+
+Código fuente y licencia en github.com/softue/so-agenda

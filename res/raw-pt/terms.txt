@@ -1,0 +1,7 @@
+Termos de uso do Só Agenda
+
+O filtro pode recusar ligações legítimas e urgentes de números fora da agenda. Salve os contatos importantes ou pause o filtro quando precisar. A triagem depende do aparelho e do Android. O total indica pedidos de recusa, sem confirmação da operadora.
+
+Software livre sob GNU GPL versão 3 (GPL-3.0-only). Fornecido sem garantia de funcionamento contínuo, compatibilidade ou bloqueio de todas as chamadas, nos limites da lei. Seus direitos legais obrigatórios são preservados.
+
+Código-fonte e licença em github.com/softue/so-agenda

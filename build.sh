@@ -6,7 +6,9 @@ platform="$sdk/platforms/android-36/android.jar"
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir "$out/classes"
-aapt2 compile --dir res -o "$out/resources.zip"
+cp -R res "$out/res"
+cp LICENSE "$out/res/raw/gpl.txt"
+aapt2 compile --dir "$out/res" -o "$out/resources.zip"
 aapt2 link -I "$platform" --java "$out" --manifest AndroidManifest.xml -o "$out/app.apk" "$out/resources.zip"
 javac -encoding UTF-8 --release 8 -cp "$platform" -d "$out/classes" *.java "$out/br/app/soagenda/R.java"
 d8 --lib "$platform" --min-api 29 --output "$out" "$out"/classes/br/app/soagenda/*.class

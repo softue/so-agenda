@@ -1,3 +1,5 @@
+[English](README.en.md) · [Español](README.es.md)
+
 <p align="center"><img src="docs/logo.svg" width="84" alt="Escudo do Só Agenda"></p>
 <h1 align="center">Só Agenda</h1>
 
@@ -13,9 +15,17 @@
 
 **Vai receber uma entrega ou aguarda uma ligação importante?** Toque em **Pausar bloqueio** e reative o filtro quando quiser. Números ocultos, chamadas do WhatsApp e ligações que o sistema não encaminha ficam fora da triagem.
 
+## Total de bloqueios
+
+A partir da versão 1.2.0, o total começa em zero e aumenta a cada pedido de recusa enviado ao Android. O app não recebe confirmação da operadora. Pausar preserva o total. Limpar os dados ou desinstalar o app apaga o contador. Nenhum número, nome ou data é armazenado. Não há telemetria.
+
+## Idiomas
+
+O Android seleciona Só Agenda (português), Contacts Only (inglês) ou Solo Contactos (espanhol). O inglês é o idioma padrão para os demais idiomas. Em aparelhos compatíveis com Android 13 ou superior, você pode escolher o idioma nas configurações do aplicativo.
+
 ## Instalação
 
-> A versão 1.1.1 usa uma nova assinatura. Se você usa a 1.0 ou a 1.1.0, desinstale a versão anterior antes de instalar a 1.1.1. Depois, abra o Só Agenda e reative o bloqueio.
+> A versão 1.1.1 usa uma nova assinatura. Se você usa a 1.0 ou a 1.1.0, desinstale a versão anterior antes de instalar a versão atual. A partir da 1.1.1, atualize diretamente. Depois, abra o Só Agenda e reative o bloqueio.
 
 Requer Android 10 ou superior com triagem de chamadas disponível.
 
@@ -97,3 +107,8 @@ gh secret set ANDROID_STORE_PASSWORD --env release
 A versão 1.1.0 acompanha o tema do Android e inclui a [política de privacidade](https://softue.github.io/so-agenda/privacidade/) offline. A assinatura da versão 1.0 é temporária. Desinstale-a antes de trocar de assinatura e reative a triagem na nova instalação.
 
 O comando `make bundle` requer também curl, unzip e sha256sum, baixa o Bundletool com hash fixado e valida o pacote. Para produção, use `make release` com a chave permanente (alias soagenda, ou defina KEY_ALIAS). O APK é instalável e o AAB é destinado à loja. A publicação na Play Store é separada. Veja os [materiais e roteiro de testes](store/README.md).
+
+
+## Licença e termos
+
+O Só Agenda é software livre sob a [GNU GPL versão 3](LICENSE) (GPL-3.0-only), sem garantia nos limites da legislação aplicável. Consulte os [termos de uso](https://softue.github.io/so-agenda/termos/). O código-fonte correspondente a cada distribuição licenciada está disponível na tag da versão, junto aos pacotes em Releases.

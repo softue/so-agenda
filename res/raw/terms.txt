@@ -1,0 +1,7 @@
+Contacts Only terms of use
+
+The filter may reject legitimate and urgent calls from numbers outside your contacts. Save important numbers or pause blocking as needed. Screening depends on the device and Android. The total counts rejection requests without carrier confirmation.
+
+Free software under GNU GPL version 3 (GPL-3.0-only). Provided without warranty of uninterrupted service, compatibility or blocking every call, to the extent permitted by law. Mandatory legal rights remain unaffected.
+
+Source and license at github.com/softue/so-agenda

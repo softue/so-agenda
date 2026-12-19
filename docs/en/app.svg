@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="400" height="792" viewBox="0 0 400 792">
+<rect width="400" height="792" rx="40" fill="#102e2a"/>
+<rect x="8" y="8" width="384" height="776" rx="33" fill="#f3f8f5"/>
+<circle cx="200" cy="23" r="6" fill="#102e2a"/>
+<g transform="translate(34 61) scale(.9)"><path fill="#006451" d="M32,2 L58,12 V29 Q58,49 32,62 Q6,49 6,29 V12 Z"/><path fill="#AAFFCF" d="M15,31 L20,26 L28,34 L44,18 L49,23 L28,44 Z"/></g>
+<g font-family="Arial, sans-serif" fill="#102e2a"><text x="34" y="149" font-size="14" fill="#006451">Contacts Only</text>
+<text x="34" y="190" font-size="30" fill="#102e2a">Blocking on</text>
+<text x="34" y="223" font-size="17" fill="#006451">Total calls blocked · 37</text>
+<text x="34" y="254" font-size="16" fill="#102e2a">Calls from numbers outside your</text>
+<text x="34" y="276" font-size="16" fill="#102e2a">contacts are rejected. Your contacts</text>
+<text x="34" y="298" font-size="16" fill="#102e2a">can still reach you.</text>
+<rect x="34" y="332" width="332" height="60" rx="16" fill="#006451"/><g text-anchor="middle"><text x="200" y="368" font-size="17" fill="white">Pause blocking</text>
+</g><text x="34" y="437" font-size="19" fill="#006451">Expecting a delivery?</text>
+<text x="34" y="470" font-size="16" fill="#102e2a">Save important numbers, such as your</text>
+<text x="34" y="492" font-size="16" fill="#102e2a">school or clinic. Pause blocking if</text>
+<text x="34" y="514" font-size="16" fill="#102e2a">you expect a call from a new number.</text>
+<text x="34" y="576" font-size="16" fill="#102e2a">Android checks your contacts without</text>
+<text x="34" y="598" font-size="16" fill="#102e2a">sharing them with the app. Only calls</text>
+<text x="34" y="620" font-size="16" fill="#102e2a">routed by the system are screened.</text>
+<text x="34" y="642" font-size="16" fill="#102e2a">Hidden numbers and WhatsApp calls are</text>
+<text x="34" y="664" font-size="16" fill="#102e2a">excluded.</text>
+</g><rect x="142" y="765" width="116" height="5" rx="2" fill="#102e2a"/></svg>

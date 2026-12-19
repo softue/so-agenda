@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Contacts Only</string>
+    <string name="unavailable">Screening unavailable</string>
+    <string name="active">Blocking on</string>
+    <string name="paused">Blocking paused</string>
+    <string name="inactive">Blocking off</string>
+    <string name="total">Total calls blocked</string>
+    <string name="on_info">Calls from numbers outside your contacts are rejected. Your contacts can still reach you.</string>
+    <string name="off_info">On the next screen, select Contacts Only as your caller ID and spam app to block calls from numbers outside your contacts.</string>
+    <string name="paused_info">While paused, the app lets all calls through.</string>
+    <string name="no_support">This device does not support call screening.</string>
+    <string name="pause">Pause blocking</string>
+    <string name="enable">Enable blocking</string>
+    <string name="delivery">Expecting a delivery?</string>
+    <string name="before">Before you start</string>
+    <string name="important">Save important numbers, such as your school or clinic. Pause blocking if you expect a call from a new number.</string>
+    <string name="limits">Android checks your contacts without sharing them with the app. Only calls routed by the system are screened. Hidden numbers and WhatsApp calls are excluded.</string>
+    <string name="privacy">Privacy policy</string>
+    <string name="terms">Terms of use</string>
+    <string name="close">Close</string>
+    <string name="source">Source code</string>
+</resources>

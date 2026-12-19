@@ -1,0 +1,13 @@
+# Solo Contactos · Android 10+
+
+Bloquea llamadas de números que no están en tus contactos. Gratis, sin conexión y sin anuncios. Consulta el total de bloqueos en tu dispositivo. No se guardan nombres, números ni fechas.
+
+[Android APK](https://github.com/softue/so-agenda/releases/latest/download/SoAgenda.apk) · [Cómo instalar](https://softue.github.io/so-agenda/es/#install) · [Política de privacidad](https://softue.github.io/so-agenda/es/privacidade/) · [Condiciones de uso](https://softue.github.io/so-agenda/es/termos/)
+
+<img width="260" src="docs/es/app.svg" alt="Simulación de la aplicación">
+
+Android comprueba tus contactos sin compartirlos con la aplicación. Solo se filtran las llamadas que envía el sistema. Se excluyen los números ocultos y las llamadas de WhatsApp. Guarda los números importantes, como los de la escuela o el centro médico. Pausa el bloqueo si esperas una llamada de un número nuevo.
+
+El contador empieza en cero en la versión 1.2.0 y cuenta solicitudes de rechazo. No lee el historial de llamadas.
+
+[GPL-3.0-only](LICENSE) · [Português](README.md)

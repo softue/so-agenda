@@ -1,0 +1,22 @@
+<resources>
+    <string name="app_name">Só Agenda</string>
+    <string name="unavailable">Triagem indisponível</string>
+    <string name="active">Bloqueio ativo</string>
+    <string name="paused">Bloqueio pausado</string>
+    <string name="inactive">Bloqueio desativado</string>
+    <string name="total">Total de bloqueios</string>
+    <string name="on_info">O app recusa ligações de números fora da agenda. Seus contatos podem ligar normalmente.</string>
+    <string name="off_info">Na próxima tela, escolha Só Agenda como app de identificação de chamadas e spam para recusar ligações de fora da agenda.</string>
+    <string name="paused_info">Enquanto o bloqueio estiver pausado, o app permite todas as ligações.</string>
+    <string name="no_support">Este aparelho não oferece triagem de chamadas.</string>
+    <string name="pause">Pausar bloqueio</string>
+    <string name="enable">Ativar bloqueio</string>
+    <string name="delivery">Vai receber uma entrega?</string>
+    <string name="before">Antes de ativar</string>
+    <string name="important">Salve os números importantes, como os da escola ou do consultório. Pause o bloqueio se aguardar uma chamada de um número novo.</string>
+    <string name="limits">O Android confere a agenda sem compartilhá-la com o app. O filtro só recebe ligações encaminhadas pelo sistema. Números ocultos e chamadas do WhatsApp ficam de fora.</string>
+    <string name="privacy">Política de privacidade</string>
+    <string name="terms">Termos de uso</string>
+    <string name="close">Fechar</string>
+    <string name="source">Código-fonte</string>
+</resources>

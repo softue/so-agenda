@@ -1,6 +1,11 @@
 package android.telecom;
 public abstract class CallScreeningService {
     public static final int MODE_PRIVATE = 0;
+    public long total;
+    public long getLong(String key,long fallback) { assert key.equals("total"); return total; }
+    public CallScreeningService edit() { return this; }
+    public CallScreeningService putLong(String key,long value) { assert key.equals("total"); total = value; return this; }
+    public void apply() {}
     public Boolean enabled;
     public CallResponse result;
     public abstract void onScreenCall(Call.Details details);
