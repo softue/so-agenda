@@ -20,7 +20,7 @@ jobs:
         with:
           distribution: temurin
           java-version: '21'
-      - run: make deps test build verify
+      - run: make deps test bundle verify
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
@@ -56,7 +56,7 @@ jobs:
           test "$(node ci/version.mjs)" = "$VERSION"
           node ci/version.mjs --prepare "$VERSION"
           make deps
-      - name: Assinar APK
+      - name: Assinar APK e AAB
         env:
           KEY_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
           STOREPASS: ${{ secrets.ANDROID_STORE_PASSWORD }}
@@ -68,16 +68,20 @@ jobs:
           unset KEY_B64
           make release verify
           sha256sum SoAgenda.apk > SoAgenda.apk.sha256
+          sha256sum SoAgenda.aab > SoAgenda.aab.sha256
       - name: Publicar APK e checksum
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           previous=$(git describe --tags --abbrev=0 --match 'v[0-9]*')
           git log --no-merges --format='- %s (%h)' "$previous..HEAD" > "$RUNNER_TEMP/notes.md"
+          if [ "$VERSION" = 1.1.0 ]; then
+            echo 'A versão 1.0 tinha assinatura temporária. Desinstale-a antes de instalar o novo APK e reative a triagem. O AAB é para a loja.' >> "$RUNNER_TEMP/notes.md"
+          fi
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git add AndroidManifest.xml
           git commit -m "chore(release): v$VERSION"
           git tag "v$VERSION"
           git push --atomic origin HEAD:main "refs/tags/v$VERSION"
-          gh release create "v$VERSION" SoAgenda.apk SoAgenda.apk.sha256 --verify-tag --notes-file "$RUNNER_TEMP/notes.md" --title "Só Agenda v$VERSION"
+          gh release create "v$VERSION" SoAgenda.apk SoAgenda.apk.sha256 SoAgenda.aab SoAgenda.aab.sha256 --verify-tag --notes-file "$RUNNER_TEMP/notes.md" --title "Só Agenda v$VERSION"

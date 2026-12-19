@@ -1,0 +1,14 @@
+Política de privacidade do Só Agenda
+Versão 1.1.0 • Projeto softue/so-agenda
+
+Triagem local
+O Android verifica a agenda e encaminha ao Só Agenda chamadas para triagem. O sistema pode fornecer o número e outros detalhes da ligação. O app usa a direção da chamada e a preferência de bloqueio para permitir ou recusar a ligação. Não consulta, copia nem armazena números ou nomes.
+
+Armazenamento e exclusão
+A preferência de bloqueio fica no próprio aparelho até que você limpe os dados ou desinstale o app. Para encerrar a triagem, remova o Só Agenda da função de identificação de chamadas e spam nas configurações do Android. O app Telefone pode manter seu próprio histórico, que você pode apagar nele.
+
+Compartilhamento
+O Só Agenda funciona offline, sem anúncios ou rastreadores. Não envia dados a servidores nem vende ou compartilha informações pessoais. Não é necessário criar conta. O site e os downloads são hospedados pelo GitHub e seguem a política de privacidade desse serviço.
+
+Contato
+Para dúvidas, abra uma questão em github.com/softue/so-agenda/issues. Esse espaço é público. Não publique números de telefone ou outros dados pessoais.

@@ -41,9 +41,10 @@ Instale JDK 21, GNU Make, zip, Bash e as [Command-line Tools do Android](https:/
 export ANDROID_HOME="$HOME/Android/Sdk"  # ajuste ao caminho local
 export PATH="$ANDROID_HOME/cmdline-tools/latest/bin:$ANDROID_HOME/platform-tools:$PATH"
 sdkmanager --licenses
-make deps        # instala platform-tools, SDK 35 e build-tools 35.0.0
+make deps        # instala platform-tools, SDK 36 e build-tools 35.0.0
 make test        # seis cenários simulados, apenas JDK e Make
 make build       # cria SoAgenda.apk com chave local de desenvolvimento
+make bundle      # gera também SoAgenda.aab de desenvolvimento
 make verify      # confere assinatura e mostra o certificado
 ```
 
@@ -71,7 +72,7 @@ O GitHub Actions testa e compila cada pull request e push na `main`. Após o pus
 | `feat!: muda a regra de triagem` ou rodapé `BREAKING CHANGE:` | 2.0.0 |
 | `docs: melhora exemplos` | Sem publicação |
 
-Prevalece a maior mudança. O job de publicação incrementa versionCode, grava versionName, testa e assina o APK antes de enviar o manifesto e a tag juntos. Depois publica o APK, o SHA-256 e a lista de commits. O token do Actions precisa poder gravar na main e criar tags. Se faltarem segredos, a assinatura falha antes do envio. Após configurar, rode Android em Actions → Run workflow na main. Se a tag já tiver sido enviada mas o upload falhar, recupere a publicação a partir da tag com a mesma chave.
+Prevalece a maior mudança. O job de publicação incrementa versionCode, grava versionName, testa e assina o APK e o AAB antes de enviar o manifesto e a tag juntos. Depois publica o APK, o AAB, os respectivos arquivos SHA-256 e a lista de commits. O token do Actions precisa poder gravar na main e criar tags. Se faltarem segredos, a assinatura falha antes do envio. Após configurar, rode Android em Actions → Run workflow na main. Se a tag já tiver sido enviada mas o upload falhar, recupere a publicação a partir da tag com a mesma chave.
 
 Para testar o cálculo, use Node 24 e execute `npm ci --prefix ci --ignore-scripts`, `node ci/version.mjs --test` e `node ci/version.mjs` na raiz. Uma saída vazia indica que não há versão a publicar.
 
@@ -88,3 +89,9 @@ gh secret set ANDROID_STORE_PASSWORD --env release
 
 4. Envie a mudança à main por merge e acompanhe Actions e Releases. O link de download aponta para a última release estável.
 5. Para reproduzir a assinatura localmente, exporte KEYSTORE com o caminho absoluto do arquivo, use `read -rs STOREPASS && export STOREPASS`, depois `make release verify` e `unset STOREPASS`. Cada compilação substitui SoAgenda.apk na raiz.
+
+## Android e Google Play
+
+A versão 1.1.0 acompanha o tema do Android e inclui a [política de privacidade](https://softue.github.io/so-agenda/privacidade/) offline. A assinatura da versão 1.0 é temporária. Desinstale-a antes de trocar de assinatura e reative a triagem na nova instalação.
+
+O comando `make bundle` requer também curl, unzip e sha256sum, baixa o Bundletool com hash fixado e valida o pacote. Para produção, use `make release` com a chave permanente (alias soagenda, ou defina KEY_ALIAS). O APK é instalável e o AAB é destinado à loja. A publicação na Play Store é separada. Veja os [materiais e roteiro de testes](store/README.md).
