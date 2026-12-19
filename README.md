@@ -15,6 +15,8 @@
 
 ## Instalação
 
+> A versão 1.1.1 usa uma nova assinatura. Se você usa a 1.0 ou a 1.1.0, desinstale a versão anterior antes de instalar a 1.1.1. Depois, abra o Só Agenda e reative o bloqueio.
+
 Requer Android 10 ou superior com triagem de chamadas disponível.
 
 1. [Baixe SoAgenda.apk](https://github.com/softue/so-agenda/releases/latest/download/SoAgenda.apk) pelo navegador do celular e abra o arquivo em **Downloads**.
@@ -76,7 +78,7 @@ Prevalece a maior mudança. O job de publicação incrementa versionCode, grava 
 
 Para testar o cálculo, use Node 24 e execute `npm ci --prefix ci --ignore-scripts`, `node ci/version.mjs --test` e `node ci/version.mjs` na raiz. Uma saída vazia indica que não há versão a publicar.
 
-A versão 1.0 foi assinada com uma chave temporária. Para a próxima versão, crie uma chave permanente e mantenha backup seguro. Ao trocar de assinatura, desinstale a versão antiga antes de instalar a nova. Isso remove as preferências locais.
+Mantenha um backup seguro da chave de assinatura. Quem mantém a distribuição existente deve reutilizar a chave da 1.1.1 nas próximas versões. Para uma distribuição independente, siga estes passos.
 
 1. Crie uma chave fora do projeto com `keytool -genkeypair -keystore ~/soagenda.p12 -storetype PKCS12 -alias soagenda -keyalg RSA -keysize 3072 -validity 10000`. Use a mesma senha para chave e arquivo.
 2. Em Settings → Environments, crie o ambiente release. Restrinja à branch main e configure revisão antes da publicação. Proteja a criação dessas tags com regras do repositório.
