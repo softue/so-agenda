@@ -19,4 +19,13 @@
     <string name="terms">Condiciones de uso</string>
     <string name="close">Cerrar</string>
     <string name="source">Código fuente</string>
+    <string name="about">Acerca de</string>
+    <string name="version">Versión %1$s</string>
+    <string name="author">Desarrollado por Rômulo Figueiredo</string>
+    <string name="setup">Configurar</string>
+    <string name="shortcut">Ajustes rápidos</string>
+    <string name="add_tile">Añadir acceso directo</string>
+    <string name="added">El acceso ya está en el panel.</string>
+    <string name="success">Acceso añadido.</string>
+    <string name="manual">Desliza dos veces hacia abajo, pulsa Editar y añade Solo Contactos. Pulsa el acceso para pausar o reanudar el bloqueo.</string>
 </resources>

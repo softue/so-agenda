@@ -10,4 +10,8 @@ Android checks your contacts without sharing them with the app. Only calls route
 
 The counter starts at zero in 1.2.0 and counts rejection requests. It does not read the call log.
 
+## Quick Settings and About
+
+On Android 13 or later, tap **Add tile** in the app and confirm. To add it manually, swipe down twice, tap **Edit** and drag **Contacts Only** into the panel. Tap the tile to pause or resume blocking. If screening is not authorized, the app opens for setup. **About** shows the installed version, author, privacy policy, terms and license.
+
 [GPL-3.0-only](LICENSE) · [Português](README.md)

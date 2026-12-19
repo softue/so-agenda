@@ -19,4 +19,13 @@
     <string name="terms">Terms of use</string>
     <string name="close">Close</string>
     <string name="source">Source code</string>
+    <string name="about">About</string>
+    <string name="version">Version %1$s</string>
+    <string name="author">Developed by Rômulo Figueiredo</string>
+    <string name="setup">Set up</string>
+    <string name="shortcut">Quick Settings</string>
+    <string name="add_tile">Add tile</string>
+    <string name="added">The tile is already in your panel.</string>
+    <string name="success">Tile added.</string>
+    <string name="manual">Swipe down twice, tap Edit and add Contacts Only. Tap the tile to pause or resume blocking.</string>
 </resources>

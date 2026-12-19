@@ -24,8 +24,9 @@ emulator-deps: deps
 
 test:
 	mkdir -p .build/tests
-	javac -encoding UTF-8 -d .build/tests tests/android/telecom/*.java Filtro.java tests/Test.java
+	javac -encoding UTF-8 -d .build/tests tests/android/telecom/*.java Filtro.java Estado.java tests/Test.java tests/EstadoTest.java
 	java -ea -cp .build/tests Test
+	java -ea -cp .build/tests br.app.soagenda.EstadoTest
 
 $(DEBUG_KEY):
 	mkdir -p .build

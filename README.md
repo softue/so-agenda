@@ -38,6 +38,10 @@ Os nomes dos menus variam conforme o fabricante. A escolha substitui o identific
 
 Sem permissão de leitura de contatos, o Android envia ao CallScreeningService somente números fora da agenda. Não adicione READ_CONTACTS, pois o serviço rejeita todas as chamadas recebidas encaminhadas à triagem quando ativo. O sistema pode excluir chamadas restritas ou de emergência. Nenhum dado é enviado à internet.
 
+## Configurações rápidas e Sobre
+
+No Android 13 ou superior, toque em **Adicionar atalho** no app e confirme. Para adicionar manualmente, deslize duas vezes de cima para baixo, toque em **Editar** e arraste **Só Agenda** para o painel. Toque no botão para pausar ou retomar o filtro. Sem autorização, ele abre o app para configuração. Em **Sobre**, confira a versão instalada, autoria, privacidade, termos e licença.
+
 ## Teste no celular
 
 1. Ligue de um número salvo e confirme que toca.

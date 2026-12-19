@@ -19,4 +19,13 @@
     <string name="terms">Termos de uso</string>
     <string name="close">Fechar</string>
     <string name="source">Código-fonte</string>
+    <string name="about">Sobre</string>
+    <string name="version">Versão %1$s</string>
+    <string name="author">Desenvolvido por Rômulo Figueiredo</string>
+    <string name="setup">Configurar</string>
+    <string name="shortcut">Configurações rápidas</string>
+    <string name="add_tile">Adicionar atalho</string>
+    <string name="added">O atalho já está no painel.</string>
+    <string name="success">Atalho adicionado.</string>
+    <string name="manual">Deslize duas vezes de cima para baixo, toque em Editar e adicione Só Agenda. Toque no atalho para pausar ou retomar o bloqueio.</string>
 </resources>

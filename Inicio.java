@@ -12,6 +12,7 @@ public class Inicio extends Activity {
     private TextView total;
     private final SharedPreferences.OnSharedPreferenceChangeListener listener = (prefs, key) -> {
         if ("total".equals(key)) showTotal(prefs);
+        if ("ativo".equals(key)) render();
     };
 
     private void showTotal(SharedPreferences prefs) {
@@ -46,7 +47,8 @@ public class Inicio extends Activity {
         boolean available = roles != null && roles.isRoleAvailable(ROLE);
         boolean selected = available && roles.isRoleHeld(ROLE);
         SharedPreferences prefs = getSharedPreferences("config", MODE_PRIVATE);
-        boolean active = selected && prefs.getBoolean("ativo", true);
+        Estado state = Estado.atual(available, selected, prefs.getBoolean("ativo", true));
+        boolean active = state == Estado.ATIVO;
         boolean dark = (getResources().getConfiguration().uiMode &
             android.content.res.Configuration.UI_MODE_NIGHT_MASK)
             == android.content.res.Configuration.UI_MODE_NIGHT_YES;
@@ -94,14 +96,30 @@ public class Inicio extends Activity {
             action.setMinHeight(dp(60));
             panel.addView(action,lp);
             action.setOnClickListener(v -> {
-                prefs.edit().putBoolean("ativo", !active).apply();
+                prefs.edit().putBoolean("ativo", !selected || state.aoAlternar()).apply();
                 if (!selected) startActivityForResult(roles.createRequestRoleIntent(ROLE),1);
-                else render();
             });
         }
         label(getString(active ? R.string.delivery : R.string.before),19,green,34);
         label(getString(R.string.important),16,ink,8);
         label(getString(R.string.limits),16,ink,16);
+        if (available) {
+            label(getString(R.string.shortcut),19,green,28);
+            label(getString(R.string.manual),16,ink,8);
+            if (android.os.Build.VERSION.SDK_INT >= 33) {
+                Button add = textButton(getString(R.string.add_tile),green,paper);
+                add.setOnClickListener(v -> requestTile());
+            }
+        }
+        TextView heading = label(getString(R.string.about),21,green,28);
+        heading.setAccessibilityHeading(true);
+        try {
+            String version = getPackageManager().getPackageInfo(getPackageName(), 0).versionName;
+            label(getString(R.string.app_name) + " · " + getString(R.string.version, version),16,ink,8);
+        } catch (android.content.pm.PackageManager.NameNotFoundException ignored) {
+            label(getString(R.string.app_name),16,ink,8);
+        }
+        label(getString(R.string.author),16,ink,4);
         document(getString(R.string.privacy), R.raw.privacidade, green, paper, dark);
         document(getString(R.string.terms), R.raw.terms, green, paper, dark);
         document("GNU GPLv3", R.raw.gpl, green, paper, dark);
@@ -109,13 +127,40 @@ public class Inicio extends Activity {
         setContentView(scroll);
     }
 
+    @android.annotation.TargetApi(33)
+    private void requestTile() {
+        android.app.StatusBarManager bar = getSystemService(android.app.StatusBarManager.class);
+        if (bar == null) {
+            Toast.makeText(this, R.string.manual, Toast.LENGTH_LONG).show();
+            return;
+        }
+        bar.requestAddTileService(new android.content.ComponentName(this, Atalho.class),
+            getString(R.string.app_name),
+            android.graphics.drawable.Icon.createWithResource(this, R.drawable.atalho),
+            getMainExecutor(), result -> {
+                int message = R.string.manual;
+                if (result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ADDED)
+                    message = R.string.success;
+                else if (result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_ALREADY_ADDED)
+                    message = R.string.added;
+                else if (result == android.app.StatusBarManager.TILE_ADD_REQUEST_RESULT_TILE_NOT_ADDED)
+                    return;
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+            });
+    }
+
+    private Button textButton(String title, int color, int background) {
+        Button button = new Button(this);
+        button.setText(title);
+        button.setAllCaps(false);
+        button.setTextColor(color);
+        button.setBackgroundColor(background);
+        panel.addView(button);
+        return button;
+    }
+
     private void document(String title, int resource, int green, int paper, boolean dark) {
-        Button privacy = new Button(this);
-        privacy.setText(title);
-        privacy.setAllCaps(false);
-        privacy.setTextColor(green);
-        privacy.setBackgroundColor(paper);
-        privacy.setOnClickListener(v -> {
+        textButton(title, green, paper).setOnClickListener(v -> {
             try (java.util.Scanner input = new java.util.Scanner(
                     getResources().openRawResource(resource), "UTF-8")) {
                 new android.app.AlertDialog.Builder(this, dark ?
@@ -125,6 +170,5 @@ public class Inicio extends Activity {
                     .setPositiveButton(R.string.close, null).show();
             }
         });
-        panel.addView(privacy);
     }
 }
