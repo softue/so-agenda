@@ -5,9 +5,9 @@
     <string name="paused">Blocking paused</string>
     <string name="inactive">Blocking off</string>
     <string name="total">Total calls blocked</string>
-    <string name="on_info">Calls from numbers outside your contacts are rejected. Your contacts can still reach you.</string>
+    <string name="on_info">Only calls from your contacts pass the filter.</string>
     <string name="off_info">On the next screen, select Contacts Only as your caller ID and spam app to block calls from numbers outside your contacts.</string>
-    <string name="paused_info">While paused, the app lets all calls through.</string>
+    <string name="paused_info">All calls can come through until you resume blocking.</string>
     <string name="no_support">This device does not support call screening.</string>
     <string name="pause">Pause blocking</string>
     <string name="enable">Enable blocking</string>
@@ -28,4 +28,8 @@
     <string name="added">The tile is already in your panel.</string>
     <string name="success">Tile added.</string>
     <string name="manual">Swipe down twice, tap Edit and add Contacts Only. Tap the tile to pause or resume blocking.</string>
+    <string name="resume">Resume blocking</string>
+    <string name="help">How it works</string>
+    <string name="tile_title">Quick Settings tile</string>
+    <string name="counter_info">Block requests sent to Android since installation or the update to 1.2.0. No numbers or dates are saved.</string>
 </resources>

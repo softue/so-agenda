@@ -5,9 +5,9 @@
     <string name="paused">Bloqueo en pausa</string>
     <string name="inactive">Bloqueo desactivado</string>
     <string name="total">Total de bloqueos</string>
-    <string name="on_info">La aplicación rechaza las llamadas de números que no están en tus contactos.</string>
+    <string name="on_info">El filtro solo permite llamadas de tus contactos.</string>
     <string name="off_info">En la siguiente pantalla, elige Solo Contactos como aplicación de identificación de llamadas y spam para bloquear números que no estén en tus contactos.</string>
-    <string name="paused_info">Mientras el bloqueo esté en pausa, la aplicación permitirá todas las llamadas.</string>
+    <string name="paused_info">Se permiten todas las llamadas hasta que reanudes el bloqueo.</string>
     <string name="no_support">Este dispositivo no admite el filtrado de llamadas.</string>
     <string name="pause">Pausar bloqueo</string>
     <string name="enable">Activar bloqueo</string>
@@ -28,4 +28,8 @@
     <string name="added">El acceso ya está en el panel.</string>
     <string name="success">Acceso añadido.</string>
     <string name="manual">Desliza dos veces hacia abajo, pulsa Editar y añade Solo Contactos. Pulsa el acceso para pausar o reanudar el bloqueo.</string>
+    <string name="resume">Reanudar bloqueo</string>
+    <string name="help">Cómo funciona</string>
+    <string name="tile_title">Acceso rápido</string>
+    <string name="counter_info">Solicitudes de bloqueo enviadas a Android desde la instalación o la actualización a la versión 1.2.0. No se guardan números ni fechas.</string>
 </resources>

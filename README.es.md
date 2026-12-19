@@ -12,6 +12,6 @@ El contador empieza en cero en la versión 1.2.0 y cuenta solicitudes de rechazo
 
 ## Ajustes rápidos y Acerca de
 
-En Android 13 o posterior, pulsa **Añadir acceso directo** en la aplicación y confirma. Para añadirlo manualmente, desliza dos veces hacia abajo, pulsa **Editar** y arrastra **Solo Contactos** al panel. Pulsa el botón para pausar o reanudar el bloqueo. Sin autorización, se abre la aplicación para configurarla. **Acerca de** muestra la versión instalada, autoría, privacidad, condiciones y licencia.
+En Android 13 o posterior, pulsa **Acceso rápido → Añadir acceso directo** en la aplicación y confirma. Para añadirlo manualmente, desliza dos veces hacia abajo, pulsa **Editar** y arrastra **Solo Contactos** al panel. Pulsa el botón para pausar o reanudar el bloqueo. Sin autorización, se abre la aplicación para configurarla. **Acerca de** muestra la versión instalada, autoría, privacidad, condiciones y licencia.
 
 [GPL-3.0-only](LICENSE) · [Português](README.md)

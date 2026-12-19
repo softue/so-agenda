@@ -5,9 +5,9 @@
     <string name="paused">Bloqueio pausado</string>
     <string name="inactive">Bloqueio desativado</string>
     <string name="total">Total de bloqueios</string>
-    <string name="on_info">O app recusa ligações de números fora da agenda. Seus contatos podem ligar normalmente.</string>
+    <string name="on_info">Só as ligações dos seus contatos passam pelo filtro.</string>
     <string name="off_info">Na próxima tela, escolha Só Agenda como app de identificação de chamadas e spam para recusar ligações de fora da agenda.</string>
-    <string name="paused_info">Enquanto o bloqueio estiver pausado, o app permite todas as ligações.</string>
+    <string name="paused_info">Todas as chamadas podem passar até você retomar o bloqueio.</string>
     <string name="no_support">Este aparelho não oferece triagem de chamadas.</string>
     <string name="pause">Pausar bloqueio</string>
     <string name="enable">Ativar bloqueio</string>
@@ -28,4 +28,8 @@
     <string name="added">O atalho já está no painel.</string>
     <string name="success">Atalho adicionado.</string>
     <string name="manual">Deslize duas vezes de cima para baixo, toque em Editar e adicione Só Agenda. Toque no atalho para pausar ou retomar o bloqueio.</string>
+    <string name="resume">Retomar bloqueio</string>
+    <string name="help">Como funciona</string>
+    <string name="tile_title">Atalho no painel</string>
+    <string name="counter_info">Pedidos de bloqueio enviados ao Android desde a instalação ou atualização para a versão 1.2.0. O app não salva números nem datas.</string>
 </resources>

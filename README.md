@@ -40,7 +40,7 @@ Sem permissão de leitura de contatos, o Android envia ao CallScreeningService s
 
 ## Configurações rápidas e Sobre
 
-No Android 13 ou superior, toque em **Adicionar atalho** no app e confirme. Para adicionar manualmente, deslize duas vezes de cima para baixo, toque em **Editar** e arraste **Só Agenda** para o painel. Toque no botão para pausar ou retomar o filtro. Sem autorização, ele abre o app para configuração. Em **Sobre**, confira a versão instalada, autoria, privacidade, termos e licença.
+No Android 13 ou superior, toque em **Atalho no painel → Adicionar atalho** no app e confirme. Para adicionar manualmente, deslize duas vezes de cima para baixo, toque em **Editar** e arraste **Só Agenda** para o painel. Toque no botão para pausar ou retomar o filtro. Sem autorização, ele abre o app para configuração. Toque no ícone de informações no topo para abrir **Sobre** e conferir a versão instalada, autoria, privacidade, termos e licença.
 
 ## Teste no celular
 
