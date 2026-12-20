@@ -1,8 +1,12 @@
 # Solo Contactos · Android 10+
 
-Bloquea llamadas de números que no están en tus contactos. Gratis, sin conexión y sin anuncios. Consulta el total de bloqueos en tu dispositivo. No se guardan nombres, números ni fechas.
+Bloquea llamadas de números que no están en tus contactos. Funciona sin conexión y sin anuncios. Consulta el total de bloqueos en tu dispositivo. No se guardan nombres, números ni fechas.
 
 [Android APK](https://github.com/softue/so-agenda/releases/latest/download/SoAgenda.apk) · [Cómo instalar](https://softue.github.io/so-agenda/es/#install) · [Política de privacidad](https://softue.github.io/so-agenda/es/privacidade/) · [Condiciones de uso](https://softue.github.io/so-agenda/es/termos/)
+
+**Dónde descargar**
+
+El APK de GitHub es gratuito y se instala y actualiza manualmente. En Google Play ofreceremos las mismas funciones con un pago único, sin suscripción. El precio previsto en Brasil es de 9,90 reales. La versión de la tienda aún no está disponible.
 
 <img width="260" src="docs/es/app.svg" alt="Simulación de la aplicación">
 

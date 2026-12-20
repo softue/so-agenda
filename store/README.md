@@ -12,6 +12,15 @@ Escolha Só Agenda como app de identificação de chamadas e spam. Essa escolha 
 
 Requer Android 10 ou superior com triagem de chamadas. O filtro só atua em ligações que o sistema encaminha. Chamadas com número oculto e chamadas pelo WhatsApp ficam de fora.
 
+## Configuração comercial no Play Console
+
+Orientações internas para publicação, fora do texto da ficha.
+
+- Selecione **Pago** antes de disponibilizar o app pela primeira vez. Configure o perfil de pagamentos e defina **R$ 9,90** no Brasil. Revise impostos, conversões e preços locais antes de abrir outros mercados.
+- A compra única cobre a distribuição pela loja. Não há assinatura, compras internas ou recursos exclusivos. Mantenha o APK gratuito no GitHub e preserve os direitos de redistribuição da GPLv3.
+- Deixe a loja exibir o preço local. Não inclua preços no título, nas descrições ou nas imagens da ficha.
+- Antes de cadastrar o primeiro pacote, confira o certificado de assinatura do app para manter a compatibilidade com a distribuição existente e revise as informações públicas do perfil comercial.
+
 ## Antes de enviar ao Play Console
 
 - Use icone.png (512 × 512), destaque.png (1024 × 500) e pelo menos duas capturas reais em aparelhos de teste, sem dados pessoais.

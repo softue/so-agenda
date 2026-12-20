@@ -7,6 +7,10 @@
 
 [**Página do app e guia de instalação**](https://softue.github.io/so-agenda/) · [**Baixar o APK**](https://github.com/softue/so-agenda/releases/latest/download/SoAgenda.apk) · [Histórico de versões e SHA-256](https://github.com/softue/so-agenda/releases)
 
+**Onde baixar**
+
+O APK do GitHub é gratuito, com instalação e atualizações manuais. Na Google Play, planejamos oferecer as mesmas funções por R$ 9,90 no Brasil, em pagamento único e sem assinatura. A versão da loja ainda não está disponível.
+
 <p align="center">
   <img src="docs/app.svg" width="40%" alt="Simulação da tela com bloqueio ativo e botão Pausar bloqueio">
   <img src="docs/recentes.png" width="38.7%" alt="Histórico simulado com ligações recebidas de Amor, Mãe e Pai e quatro bloqueios de números não cadastrados">

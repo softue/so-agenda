@@ -1,8 +1,12 @@
 # Contacts Only · Android 10+
 
-Block calls from outside your contacts. Free, offline and ad-free. See the total number of calls blocked on your device. No names, numbers or dates are stored.
+Block calls from outside your contacts. Works offline without ads. See the total number of calls blocked on your device. No names, numbers or dates are stored.
 
 [Android APK](https://github.com/softue/so-agenda/releases/latest/download/SoAgenda.apk) · [How to install](https://softue.github.io/so-agenda/en/#install) · [Privacy policy](https://softue.github.io/so-agenda/en/privacidade/) · [Terms of use](https://softue.github.io/so-agenda/en/termos/)
+
+**Where to download**
+
+The GitHub APK is free to install and update manually. We plan to offer the same features on Google Play for a one-time purchase, with no subscription. The planned price in Brazil is R$ 9.90. The store version is not yet available.
 
 <img width="260" src="docs/en/app.svg" alt="Simulated app screen">
 
